@@ -1,0 +1,39 @@
+# Rifle Scope Sighting Calculator
+
+A simple, offline-first Progressive Web App (PWA) for calculating rifle scope adjustments.
+
+This web application is designed to help shooters quickly and accurately calculate the necessary adjustments for their rifle scopes. It works entirely in the browser, can be added to your phone's home screen like a native app, and functions completely offline, making it perfect for use at the range.
+
+## Features
+
+- **MOA & MIL Calculations:** Supports common scope adjustment units (1/8, 1/4, 1/2 MOA and 0.1 MIL).
+- **Unit Conversion:** Accepts inputs in both Imperial (yards, inches) and Metric (meters, cm).
+- **Offline First:** Thanks to a service worker, the app works without an internet connection after the first visit.
+- **No App Store Needed:** Installable directly from the browser on both iOS and Android.
+- **Mobile-Friendly Design:** Clean, dark-themed UI that's easy to use in outdoor conditions.
+
+## How to Use
+
+This project is designed to be hosted on any static web host. A free and easy option is GitHub Pages.
+
+
+###  "Install" on Your Phone
+
+1. Open the live URL in your phone's browser.
+2. **On iOS (Safari):** Tap the "Share" icon and select "Add to Home Screen".
+3. **On Android (Chrome):** Tap the three-dot menu and select "Install app" or "Add to Home screen".
+
+The app icon will now be on your home screen for direct, offline access.
+
+## Project Files
+
+*   `index.html`: The main structure and user interface of the app.
+*   `style.css`: Contains all the styling for a clean, dark-themed mobile experience.
+*   `app.js`: The core application logic, including all ballistic calculations.
+*   `service-worker.js`: Enables the offline functionality by caching the app's files.
+*   `manifest.json`: Provides the metadata needed for the PWA to be "installable".
+*   `icon-192.png` / `icon-512.png`: The app icons for the home screen.
+
+---
+
+*This project was created with assistance from Gemini Code Assist.*
