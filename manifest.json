@@ -1,0 +1,21 @@
+{
+    "name": "Scope Sighting Calculator",
+    "short_name": "Sight-In",
+    "start_url": ".",
+    "display": "standalone",
+    "background_color": "#1c1c1e",
+    "theme_color": "#1c1c1e",
+    "description": "A simple calculator for sighting in a rifle scope.",
+    "icons": [
+        {
+            "src": "icon-192.png",
+            "sizes": "192x192",
+            "type": "image/png"
+        },
+        {
+            "src": "icon-512.png",
+            "sizes": "512x512",
+            "type": "image/png"
+        }
+    ]
+}

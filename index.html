@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Rifle Scope Sighting</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+    <link rel="apple-touch-icon" href="icon-192.png">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="theme-color" content="#1c1c1e"/>
+</head>
+<body>
+    <div class="container">
+        <h1>Scope Sighting Calculator</h1>
+
+        <div class="input-group">
+            <label for="target-distance">Target Distance</label>
+            <input type="number" id="target-distance" value="100" inputmode="decimal">
+            <select id="distance-units">
+                <option value="yards">Yards</option>
+                <option value="meters">Meters</option>
+            </select>
+        </div>
+
+        <div class="input-group">
+            <label for="click-value">Scope Click Value</label>
+            <select id="click-value">
+                <option value="0.25_moa">1/4 MOA</option>
+                <option value="0.125_moa">1/8 MOA</option>
+                <option value="0.5_moa">1/2 MOA</option>
+                <option value="0.1_mil">0.1 MIL</option>
+            </select>
+        </div>
+
+        <div class="input-group">
+            <label>Point of Impact vs. Aim</label>
+            <div class="poi-inputs">
+                <input type="number" id="vertical-offset" placeholder="Vertical" inputmode="decimal">
+                <select id="vertical-direction">
+                    <option value="high">High</option>
+                    <option value="low">Low</option>
+                </select>
+            </div>
+            <div class="poi-inputs">
+                <input type="number" id="horizontal-offset" placeholder="Horizontal" inputmode="decimal">
+                <select id="horizontal-direction">
+                    <option value="left">Left</option>
+                    <option value="right">Right</option>
+                </select>
+            </div>
+            <select id="offset-units">
+                <option value="in">Inches</option>
+                <option value="cm">cm</option>
+            </select>
+        </div>
+
+        <button id="calculate-btn">Calculate Adjustment</button>
+
+        <div id="result">
+            <h2>ADJUSTMENT NEEDED</h2>
+            <p id="result-text">--</p>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

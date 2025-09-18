@@ -1,0 +1,114 @@
+/* Basic Reset & Body Styles */
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: #000; /* Black background for true dark mode */
+    color: #f2f2f7; /* Light text color */
+    margin: 0;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+    -webkit-tap-highlight-color: transparent; /* Removes tap highlight on mobile */
+}
+
+/* Main App Container */
+.container {
+    width: 100%;
+    max-width: 500px;
+    background-color: #1c1c1e; /* Card background */
+    padding: 20px;
+    border-radius: 12px;
+}
+
+h1 {
+    text-align: center;
+    color: #0a84ff; /* Apple's blue for accent */
+    margin-top: 0;
+    margin-bottom: 24px;
+    font-size: 24px;
+}
+
+/* Input Group Styling */
+.input-group {
+    margin-bottom: 18px;
+}
+
+.input-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: #8e8e93; /* Gray for labels */
+    font-size: 14px;
+}
+
+input[type="number"],
+select {
+    width: 100%;
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px solid #3a3a3c;
+    background-color: #3a3a3c;
+    color: #f2f2f7;
+    font-size: 16px;
+    box-sizing: border-box; /* Important for consistent sizing */
+    -webkit-appearance: none; /* Removes default iOS styling */
+    -moz-appearance: none;
+    appearance: none;
+}
+
+/* Specific styling for grouped inputs */
+.input-group .poi-inputs {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.input-group .poi-inputs input {
+    flex-grow: 1;
+}
+
+.input-group .poi-inputs select {
+    flex-basis: 120px;
+}
+
+/* Button Styling */
+button {
+    width: 100%;
+    padding: 15px;
+    font-size: 18px;
+    font-weight: 600;
+    color: #fff;
+    background-color: #0a84ff;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+button:active {
+    background-color: #005ecb; /* Darker blue on tap */
+}
+
+/* Result Area */
+#result {
+    margin-top: 24px;
+    padding: 20px;
+    background-color: #2c2c2e;
+    border-radius: 8px;
+    text-align: center;
+}
+
+#result h2 {
+    margin-top: 0;
+    font-size: 14px;
+    font-weight: 600;
+    color: #8e8e93;
+    letter-spacing: 0.5px;
+}
+
+#result-text {
+    font-size: 22px;
+    font-weight: bold;
+    color: #34c759; /* Green for success/result */
+    margin: 0;
+    min-height: 28px; /* Prevents layout shift */
+}
