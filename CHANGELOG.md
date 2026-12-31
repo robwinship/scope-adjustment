@@ -8,6 +8,10 @@
 | New feature | 0.1 | 1.1 |
 | Major improvement | 1.0 | 2.0 |
 
+## 2.01 - 2026-12-31
+
+- Shortened the printed target so the instructions stay on one page.
+
 ## 2.0 - 2026-12-31
 
 - Measure the point of impact from a photo: tap the four corner marks, then each shot. Several shots are averaged.
