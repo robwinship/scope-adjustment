@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; style-src 'self'; img-src 'self'; connect-src https://contact.zeromyscope.ca; base-uri 'none'; form-action 'none'">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Questions or Give Thanks - Zero My Scope</title>
+    <meta name="description" content="Ask a question about Zero My Scope, or give thanks.">
+    <meta name="theme-color" content="#14171a">
+    <link rel="canonical" href="https://zeromyscope.ca/contact.html">
+    <link rel="icon" href="app/icon-192.png">
+    <link rel="stylesheet" href="landing.css">
+    <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+</head>
+<body>
+    <main class="contact">
+        <p class="name">Zero My Scope</p>
+        <h1>Questions or Give Thanks</h1>
+        <form id="contact-form">
+            <fieldset>
+                <legend>What is it about?</legend>
+                <label><input type="radio" name="topic" value="question" checked> Question</label>
+                <label><input type="radio" name="topic" value="thanks"> Thanks</label>
+            </fieldset>
+            <label for="message">Message</label>
+            <textarea id="message" name="message" rows="6" maxlength="2000" required aria-describedby="message-note"></textarea>
+            <p class="hint" id="message-note">Web links are not allowed.</p>
+            <label for="name">Name (optional)</label>
+            <input type="text" id="name" name="name" maxlength="80" autocomplete="name" autocapitalize="words" enterkeyhint="next">
+            <label for="email">Email (optional, if you would like a reply)</label>
+            <input type="email" id="email" name="email" maxlength="254" autocomplete="email" inputmode="email" enterkeyhint="send">
+            <!-- The site key is public. The matching secret key is only stored in Cloudflare. -->
+            <div class="cf-turnstile" data-sitekey="0x4AAAAAAHLuJyuvDXcNGOXx" data-theme="dark" data-size="flexible"></div>
+            <button class="button" type="submit">Send</button>
+        </form>
+        <p id="contact-status" role="status" tabindex="-1"></p>
+        <p class="hint">Your message is emailed to me through Cloudflare. I only use your email address to reply.</p>
+        <nav><a href="./?site">Back to the website</a> <a href="app/">Open the app</a></nav>
+    </main>
+    <script src="contact.js"></script>
+</body>
+</html>

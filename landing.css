@@ -358,6 +358,107 @@ h1 {
     font-weight: 600;
 }
 
+.about .button {
+    margin-top: 20px;
+}
+
+/* Contact page */
+.contact {
+    max-width: 520px;
+    margin: 0 auto;
+    padding: calc(28px + env(safe-area-inset-top)) var(--edge) calc(28px + env(safe-area-inset-bottom));
+}
+
+.contact h1 {
+    font-size: clamp(34px, 10vw, 48px);
+    white-space: normal;
+}
+
+.contact fieldset {
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+
+.contact legend,
+.contact form > label {
+    display: block;
+    margin-top: 16px;
+    padding: 0;
+    font-weight: 600;
+}
+
+.contact fieldset label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    margin-right: 24px;
+}
+
+.contact input[type="radio"] {
+    width: 22px;
+    height: 22px;
+    margin: 0;
+    accent-color: var(--orange);
+}
+
+.contact textarea,
+.contact input:not([type="radio"]) {
+    display: block;
+    width: 100%;
+    min-height: 48px;
+    margin-top: 6px;
+    padding: 12px;
+    border: 1px solid #737a7f;
+    border-radius: 6px;
+    background: #23282c;
+    color: #fff;
+    font: inherit;
+}
+
+.contact .hint {
+    margin-top: 6px;
+    color: var(--muted);
+    font-size: 15px;
+}
+
+.cf-turnstile {
+    min-height: 65px;
+    margin-top: 20px;
+}
+
+.contact .button {
+    width: 100%;
+    margin-top: 16px;
+    border: 0;
+    font-family: inherit;
+}
+
+.contact .button:disabled {
+    opacity: 0.5;
+}
+
+#contact-status {
+    margin: 16px 0;
+    font-weight: 600;
+}
+
+#contact-status:empty {
+    margin: 0;
+}
+
+.contact nav {
+    margin-top: 16px;
+}
+
+.contact nav a {
+    display: inline-block;
+    min-height: 44px;
+    margin-right: 24px;
+    line-height: 44px;
+}
+
 /* Footer: extra space keeps it clear of the fixed bar */
 footer {
     display: flex;
