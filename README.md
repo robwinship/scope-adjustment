@@ -9,7 +9,7 @@ This web application is designed to help shooters quickly and accurately calcula
 ## Features
 
 - **MOA & MIL Calculations:** Supports common scope adjustment units (1/8, 1/4, 1/2 MOA and 0.1 MIL).
-- **Unit Conversion:** Accepts inputs in both Imperial (yards, inches) and Metric (meters, cm).
+- **Unit Conversion:** Accepts inputs in both Imperial (yards, feet, inches) and Metric (meters, cm).
 - **Offline First:** Thanks to a service worker, the app works without an internet connection after the first visit.
 - **No App Store Needed:** Installable directly from the browser on both iOS and Android.
 - **Mobile-Friendly Design:** Clean, dark-themed UI that's easy to use in outdoor conditions.

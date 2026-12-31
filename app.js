@@ -15,13 +15,17 @@ function calculateAdjustment() {
     // Constants
     const INCHES_PER_CM = 0.393701;
     const YARDS_PER_METER = 1.09361;
+    const FEET_PER_YARD = 3;
     const MOA_INCHES_AT_100_YARDS = 1.047;
     const MIL_INCHES_AT_100_YARDS = 3.6;
 
     // Get distances and normalize to yards
     let targetDistance = parseFloat(document.getElementById('target-distance').value) || 0;
-    if (document.getElementById('distance-units').value === 'meters') {
+    const distanceUnits = document.getElementById('distance-units').value;
+    if (distanceUnits === 'meters') {
         targetDistance *= YARDS_PER_METER;
+    } else if (distanceUnits === 'feet') {
+        targetDistance /= FEET_PER_YARD;
     }
 
     // Get offsets and normalize to inches
@@ -42,7 +46,7 @@ function calculateAdjustment() {
     let verticalClicks = 0;
     let horizontalClicks = 0;
 
-    if (targetDistance === 0) {
+    if (targetDistance <= 0) {
         document.getElementById('result-text').textContent = "Enter a valid target distance.";
         return;
     }
@@ -60,17 +64,26 @@ function calculateAdjustment() {
     // --- 3. FORMAT AND DISPLAY THE OUTPUT ---
 
     // If your shot is high, you adjust DOWN. If it's left, you adjust RIGHT.
-    const verticalDirection = document.getElementById('vertical-direction').value === 'high' ? 'DOWN' : 'UP';
-    const horizontalDirection = document.getElementById('horizontal-direction').value === 'left' ? 'RIGHT' : 'LEFT';
+    // A negative offset means the opposite side, so it flips the direction.
+    const isHigh = (document.getElementById('vertical-direction').value === 'high') === (verticalClicks >= 0);
+    const isLeft = (document.getElementById('horizontal-direction').value === 'left') === (horizontalClicks >= 0);
 
-    const verticalResult = verticalClicks > 0 ? `${Math.round(verticalClicks)} clicks ${verticalDirection}` : '';
-    const horizontalResult = horizontalClicks > 0 ? `${Math.round(horizontalClicks)} clicks ${horizontalDirection}` : '';
+    // Round first, so an offset under half a click is not shown as "0 clicks"
+    const formatClicks = (clicks, direction) => {
+        const count = Math.round(Math.abs(clicks));
+        return count ? `${count} ${count === 1 ? 'click' : 'clicks'} ${direction}` : '';
+    };
 
     // Join the results with ' and ' only if both exist
-    let resultText = [verticalResult, horizontalResult].filter(Boolean).join(' and ');
+    let resultText = [
+        formatClicks(verticalClicks, isHigh ? 'DOWN' : 'UP'),
+        formatClicks(horizontalClicks, isLeft ? 'RIGHT' : 'LEFT')
+    ].filter(Boolean).join(' and ');
 
     if (!resultText) {
-        resultText = "Enter offset values to calculate.";
+        const hasOffset = ['vertical-offset', 'horizontal-offset']
+            .some(id => document.getElementById(id).value !== '');
+        resultText = hasOffset ? "No adjustment needed." : "Enter offset values to calculate.";
     }
 
     document.getElementById('result-text').textContent = resultText;
