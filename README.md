@@ -4,6 +4,8 @@ A simple, offline-first Progressive Web App (PWA) for calculating rifle scope ad
 
 This web application is designed to help shooters quickly and accurately calculate the necessary adjustments for their rifle scopes. It works entirely in the browser, can be added to your phone's home screen like a native app, and functions completely offline, making it perfect for use at the range.
 
+**Live app:** https://robwinship.github.io/scope-adjustment/
+
 ## Features
 
 - **MOA & MIL Calculations:** Supports common scope adjustment units (1/8, 1/4, 1/2 MOA and 0.1 MIL).
