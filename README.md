@@ -8,7 +8,7 @@ This web application is designed to help shooters quickly and accurately calcula
 
 ## Features
 
-- **Photo measuring:** Print the [target](target.html), photograph it, tap the corner marks (clockwise from top-left) and shots, and get the adjustment. The photo stays on your phone.
+- **Photo measuring:** Print the [target](target.html), photograph it, tap the corner marks (clockwise from top-left) and shots, and get the adjustment. A flyer can be excluded. The photo stays on your phone.
 - **MOA & MIL Calculations:** Supports common scope adjustment units (1/8, 1/4, 1/2 MOA and 0.1 MIL).
 - **Unit Conversion:** Accepts inputs in both Imperial (yards, feet, inches) and Metric (meters, cm).
 - **Offline First:** Thanks to a service worker, the app works without an internet connection after the first visit.
@@ -35,6 +35,7 @@ The app icon will now be on your home screen for direct, offline access.
 *   `app.js`: The core application logic, including all ballistic calculations.
 *   `photo.js`: Measures shots from a photo of the target.
 *   `target.html`: The printable target.
+*   `target.pdf`: PDF copy of the target for printing from the installed app. Regenerate it when `target.html` changes.
 *   `service-worker.js`: Enables the offline functionality by caching the app's files.
 *   `manifest.json`: Provides the metadata needed for the PWA to be "installable".
 *   `icon-192.png` / `icon-512.png`: The app icons for the home screen.

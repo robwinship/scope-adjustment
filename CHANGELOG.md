@@ -8,6 +8,14 @@
 | New feature | 0.1 | 1.1 |
 | Major improvement | 1.0 | 2.0 |
 
+## 2.1 - 2026-12-31
+
+- With four or more shots, one more than 4 inches from the rest is flagged as a flyer and can be excluded.
+
+## 2.02 - 2026-12-31
+
+- Fixed the Print button in the installed iPhone app. It now opens the share sheet with a PDF of the target.
+
 ## 2.01 - 2026-12-31
 
 - Shortened the printed target so the instructions stay on one page.

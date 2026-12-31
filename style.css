@@ -159,6 +159,8 @@ button:active {
     -webkit-touch-callout: none;
 }
 
+#exclude-btn,
+#include-btn,
 #undo-btn,
 #clear-btn {
     display: block;
@@ -167,6 +169,16 @@ button:active {
     padding: 10px 28px;
     font-size: 15px;
     background-color: #3a3a3c;
+}
+
+/* The display rule above would otherwise override the hidden attribute */
+#exclude-btn[hidden],
+#include-btn[hidden] {
+    display: none;
+}
+
+#exclude-btn {
+    background-color: #c93400;
 }
 
 #undo-btn:disabled {

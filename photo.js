@@ -3,6 +3,9 @@
 // Side of the square formed by the centres of the four corner marks, in inches
 const MARK_SPACING = 6;
 const MAX_PHOTO_SIDE = 2000;
+// With this many shots or more, one this far (inches) from the rest is flagged
+const FLYER_MIN_SHOTS = 4;
+const FLYER_DISTANCE = 4;
 
 // Corners are tapped in this order, named as printed on the target
 const CORNER_NAMES = ['top-left', 'top-right', 'bottom-right', 'bottom-left'];
@@ -14,6 +17,25 @@ function isClockwise(points) {
         const c = points[(i + 2) % 4];
         return (b.x - a.x) * (c.y - b.y) - (b.y - a.y) * (c.x - b.x) > 0;
     });
+}
+
+// Index of the shot farthest from the centre of the others, if it is beyond
+// FLYER_DISTANCE; otherwise -1. Shots are in inches.
+function findFlyer(shots) {
+    if (shots.length < FLYER_MIN_SHOTS) return -1;
+    let flyer = -1;
+    let farthest = FLYER_DISTANCE;
+    shots.forEach((shot, i) => {
+        const others = shots.filter((_, j) => j !== i);
+        const x = others.reduce((sum, p) => sum + p.x, 0) / others.length;
+        const y = others.reduce((sum, p) => sum + p.y, 0) / others.length;
+        const distance = Math.hypot(shot.x - x, shot.y - y);
+        if (distance > farthest) {
+            flyer = i;
+            farthest = distance;
+        }
+    });
+    return flyer;
 }
 
 // Gaussian elimination for a square system; each row ends with its right-hand side
@@ -65,6 +87,9 @@ function initPhotoScoring() {
     let shots = [];
     let mapper = null;
     let aim = null; // finger position while touching the photo
+    let flyer = null; // shot currently flagged as a flyer
+    const excludeButton = document.getElementById('exclude-btn');
+    const includeButton = document.getElementById('include-btn');
 
     input.addEventListener('change', () => {
         const file = input.files[0];
@@ -157,6 +182,19 @@ function initPhotoScoring() {
         draw();
     });
 
+    excludeButton.addEventListener('click', () => {
+        if (!flyer) return;
+        flyer.excluded = true;
+        applyShots();
+        draw();
+    });
+
+    includeButton.addEventListener('click', () => {
+        shots.forEach(shot => { shot.excluded = false; });
+        applyShots();
+        draw();
+    });
+
     // The Clear button also removes marked shots, but keeps the corners
     document.getElementById('clear-btn').addEventListener('click', () => {
         if (panel.hidden) return;
@@ -165,7 +203,14 @@ function initPhotoScoring() {
         draw();
     });
 
+    function showFlyerButtons() {
+        excludeButton.hidden = !flyer;
+        includeButton.hidden = !shots.some(shot => shot.excluded);
+    }
+
     function describe() {
+        if (!shots.length) flyer = null;
+        showFlyerButtons();
         undoButton.disabled = !corners.length;
         status.textContent = mapper
             ? 'Now tap each shot hole.'
@@ -186,7 +231,12 @@ function initPhotoScoring() {
             describe();
             return;
         }
-        const measured = shots.map(mapper);
+        // Never leave nothing to average, for example after several undos
+        if (shots.every(shot => shot.excluded)) shots.forEach(shot => { shot.excluded = false; });
+        const used = shots.filter(shot => !shot.excluded);
+        const measured = used.map(mapper);
+        flyer = used[findFlyer(measured)] || null;
+        showFlyerButtons();
         const x = measured.reduce((sum, p) => sum + p.x, 0) / measured.length;
         const y = measured.reduce((sum, p) => sum + p.y, 0) / measured.length;
         const vertical = Math.abs(y).toFixed(2);
@@ -201,8 +251,12 @@ function initPhotoScoring() {
         document.getElementById('horizontal-direction').value = left;
         calculateAdjustment();
 
-        const count = `${shots.length} ${shots.length === 1 ? 'shot' : 'shots'}`;
-        status.textContent = `${count}: ${vertical} in ${high}, ${horizontal} in ${left}.`;
+        const count = `${used.length} ${used.length === 1 ? 'shot' : 'shots'}`;
+        const skipped = shots.length - used.length;
+        let message = `${count}: ${vertical} in ${high}, ${horizontal} in ${left}.`;
+        if (skipped) message += ` ${skipped} flyer excluded.`;
+        if (flyer) message += ` Possible flyer (orange) is over ${FLYER_DISTANCE} in from the rest, and is still counted.`;
+        status.textContent = message;
     }
 
     function draw() {
@@ -217,7 +271,7 @@ function initPhotoScoring() {
             context.stroke();
         };
         corners.forEach(point => ring(point, '#0a84ff'));
-        shots.forEach(point => ring(point, '#ff453a'));
+        shots.forEach(point => ring(point, point.excluded ? '#8e8e93' : point === flyer ? '#ff9f0a' : '#ff453a'));
         if (aim) drawMagnifier(pixel);
     }
 
@@ -242,4 +296,4 @@ function initPhotoScoring() {
 }
 
 if (typeof document !== 'undefined') initPhotoScoring();
-if (typeof module !== 'undefined') module.exports = { isClockwise, makeMapper };
+if (typeof module !== 'undefined') module.exports = { isClockwise, makeMapper, findFlyer };

@@ -21,11 +21,11 @@
 <body>
     <nav>
         <a href="index.html">Back to calculator</a>
-        <button type="button" onclick="window.print()">Print</button>
+        <button type="button" id="print-btn">Print</button>
         <p>Print on Letter paper at 100% scale. The check line must measure 1 inch.</p>
     </nav>
     <svg viewBox="0.75 0 7 9.1" preserveAspectRatio="xMidYMin meet" xmlns="http://www.w3.org/2000/svg">
-        <text x="4.25" y="0.25" font-size="0.22" text-anchor="middle">Sighting target: aim at the centre. Grid squares are 1 inch.</text>
+        <text x="4.25" y="0.25" font-size="0.22" text-anchor="middle">Shoot a group of four shots. Grid squares are 1 inch.</text>
         <text x="4.25" y="0.7" font-size="0.3" font-weight="bold" text-anchor="middle">&#9650; TOP</text>
         <g transform="translate(0 -1.3)">
         <g stroke="#bbb" stroke-width="0.01"><line x1="1.25" y1="2.5" x2="1.25" y2="8.5"/><line x1="1.25" y1="2.5" x2="7.25" y2="2.5"/><line x1="2.25" y1="2.5" x2="2.25" y2="8.5"/><line x1="1.25" y1="3.5" x2="7.25" y2="3.5"/><line x1="3.25" y1="2.5" x2="3.25" y2="8.5"/><line x1="1.25" y1="4.5" x2="7.25" y2="4.5"/><line x1="4.25" y1="2.5" x2="4.25" y2="8.5"/><line x1="1.25" y1="5.5" x2="7.25" y2="5.5"/><line x1="5.25" y1="2.5" x2="5.25" y2="8.5"/><line x1="1.25" y1="6.5" x2="7.25" y2="6.5"/><line x1="6.25" y1="2.5" x2="6.25" y2="8.5"/><line x1="1.25" y1="7.5" x2="7.25" y2="7.5"/><line x1="7.25" y1="2.5" x2="7.25" y2="8.5"/><line x1="1.25" y1="8.5" x2="7.25" y2="8.5"/></g>
@@ -42,5 +42,23 @@
         <text x="1" y="8.84" font-size="0.16">4. Tap the corner marks clockwise from top-left, then tap each shot hole.</text>
         <text x="1" y="9.02" font-size="0.16">5. Turn your scope by the clicks shown. Shoot again to confirm.</text>
     </svg>
+    <script>
+        // The installed iPhone app ignores window.print(), so share a PDF there (the share sheet has Print).
+        // The PDF is loaded ahead of time because sharing must start directly from the tap.
+        let pdf = null;
+        if (navigator.standalone && navigator.canShare) {
+            fetch('target.pdf')
+                .then(response => response.ok ? response.blob() : null)
+                .then(blob => { if (blob) pdf = new File([blob], 'sighting-target.pdf', { type: 'application/pdf' }); })
+                .catch(() => {});
+        }
+        document.getElementById('print-btn').addEventListener('click', () => {
+            if (pdf && navigator.canShare({ files: [pdf] })) {
+                navigator.share({ files: [pdf] }).catch(() => {});
+            } else {
+                window.print();
+            }
+        });
+    </script>
 </body>
 </html>
