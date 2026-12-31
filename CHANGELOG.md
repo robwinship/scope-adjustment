@@ -8,6 +8,17 @@
 | New feature | 0.1 | 1.1 |
 | Major improvement | 1.0 | 2.0 |
 
+## 3.0 - 2026-12-31
+
+- New landing page at zeromyscope.ca with a target you can tap to see the clicks.
+- The app moved to zeromyscope.ca/app/. If you installed it from the old address, delete it and add it again.
+- The app is now called Zero My Scope.
+- The app now uses orange instead of blue. A possible flyer is marked in blue.
+
+## 2.21 - 2026-12-31
+
+- Offline mode now works on hosts that shorten page addresses, such as Cloudflare Pages.
+
 ## 2.2 - 2026-12-31
 
 - Target now has rings up to 6 inches, a centre dot, bold centre lines and quarter-inch grid lines.

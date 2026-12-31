@@ -1,96 +1,127 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-CA">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
-    <title>Rifle Scope Sighting</title>
-    <link rel="stylesheet" href="style.css">
-    <link rel="manifest" href="manifest.json">
-    <link rel="apple-touch-icon" href="icon-192.png">
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <meta name="theme-color" content="#1c1c1e"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Zero My Scope: punch the hole, turn the dial</title>
+    <meta name="description" content="Photograph your target, tap the shot holes and see how many clicks to turn your scope. Free, and works offline at the range.">
+    <meta name="theme-color" content="#14171a">
+    <link rel="canonical" href="https://zeromyscope.ca/">
+    <meta property="og:title" content="Punch the hole. Turn the dial.">
+    <meta property="og:description" content="Photograph your target, tap the shot holes and see how many clicks to turn your scope.">
+    <meta property="og:image" content="https://zeromyscope.ca/images/share.jpg">
+    <meta property="og:url" content="https://zeromyscope.ca/">
+    <link rel="icon" href="app/icon-192.png">
+    <link rel="stylesheet" href="landing.css">
+    <script>
+        // A copy installed from this address before the app moved should still open the app
+        if (navigator.standalone || matchMedia('(display-mode: standalone)').matches) location.replace('app/');
+    </script>
 </head>
 <body>
-    <div class="container">
-        <h1>Scope Sighting Calculator</h1>
-
-        <div class="input-group">
-            <label for="target-distance">Target Distance</label>
-            <input type="number" id="target-distance" value="100" inputmode="decimal">
-            <select id="distance-units">
-                <option value="yards">Yards</option>
-                <option value="meters">Meters</option>
-                <option value="feet">Feet</option>
-            </select>
+    <header class="hero">
+        <picture>
+            <source media="(min-width: 800px)" srcset="images/hero-wide.webp">
+            <img src="images/hero.webp" alt="Bolt-action rifle with a scope on a wooden bench" fetchpriority="high">
+        </picture>
+        <div class="hero-text">
+            <p class="name">Zero My Scope</p>
+            <h1>Punch the hole.<br>Turn the dial.</h1>
+            <p>Photograph your target, tap the shots, and see how many clicks to turn your scope.</p>
+            <a class="button" id="hero-button" href="app/">Open the app</a>
         </div>
+    </header>
 
-        <div class="input-group">
-            <label for="click-value">Scope Click Value</label>
-            <select id="click-value">
-                <option value="0.25_moa">1/4 MOA</option>
-                <option value="0.125_moa">1/8 MOA</option>
-                <option value="0.5_moa">1/2 MOA</option>
-                <option value="0.1_mil">0.1 MIL</option>
-            </select>
-        </div>
-
-        <div class="input-group">
-            <label>Point of Impact vs. Aim</label>
-            <div class="poi-inputs">
-                <input type="number" id="vertical-offset" placeholder="Vertical" inputmode="decimal">
-                <select id="vertical-direction">
-                    <option value="high">High</option>
-                    <option value="low">Low</option>
-                </select>
+    <main>
+        <section class="demo" aria-labelledby="demo-title">
+            <div class="demo-heading">
+                <h2 id="demo-title">Where did it hit?</h2>
+                <p>Tap the target. The dials show the fix.</p>
             </div>
-            <div class="poi-inputs">
-                <input type="number" id="horizontal-offset" placeholder="Horizontal" inputmode="decimal">
-                <select id="horizontal-direction">
-                    <option value="left">Left</option>
-                    <option value="right">Right</option>
-                </select>
+            <svg id="target" viewBox="-3.4 -3.4 6.8 6.8" tabindex="0" role="application"
+                aria-label="Target. Tap to place a shot, or use the arrow keys to move it." aria-describedby="demo-result">
+                <g id="grid" stroke="#c9c4b8" stroke-width="0.015"></g>
+                <path d="M-3 0H3M0 -3V3" stroke="#14171a" stroke-width="0.025"/>
+                <g fill="none" stroke="#14171a" stroke-width="0.025">
+                    <circle r="1"/><circle r="1.5"/><circle r="2"/><circle r="2.5"/><circle r="3"/>
+                </g>
+                <circle r="0.5" fill="#14171a"/>
+                <path d="M-0.5 0H0.5M0 -0.5V0.5" stroke="#fff" stroke-width="0.02"/>
+                <circle r="0.125" fill="#fff"/>
+                <g fill="#14171a">
+                    <circle cx="-3" cy="-3" r="0.25"/><circle cx="3" cy="-3" r="0.25"/>
+                    <circle cx="3" cy="3" r="0.25"/><circle cx="-3" cy="3" r="0.25"/>
+                </g>
+                <g id="shot">
+                    <circle r="0.24" fill="none" stroke="#e0480a" stroke-width="0.06"/>
+                    <circle r="0.11" fill="#14171a"/>
+                </g>
+            </svg>
+            <div class="dials">
+                <figure>
+                    <svg id="elevation" viewBox="-60 -66 120 126" aria-hidden="true"></svg>
+                    <figcaption><b id="elevation-clicks"></b><span id="elevation-direction"></span></figcaption>
+                </figure>
+                <figure>
+                    <svg id="windage" viewBox="-60 -66 120 126" aria-hidden="true"></svg>
+                    <figcaption><b id="windage-clicks"></b><span id="windage-direction"></span></figcaption>
+                </figure>
+                <p id="demo-result" class="visually-hidden" aria-live="polite"></p>
+                <p class="note">Shown at 100 yards with 1/4 MOA clicks. The grid is 1 inch. Set your own distance and scope in the app.</p>
             </div>
-            <select id="offset-units">
-                <option value="in">Inches</option>
-                <option value="cm">cm</option>
-            </select>
-        </div>
+        </section>
 
-        <div class="input-group photo-tools">
-            <label class="file-button">Measure from target photo
-                <input type="file" id="photo-input" accept="image/*" capture="environment">
-            </label>
-            <a href="target.html">Print the target</a>
-            <div id="photo-panel" hidden>
-                <p id="photo-status" aria-live="polite"></p>
-                <p id="photo-result"></p>
-                <canvas id="photo-canvas"></canvas>
-                <button type="button" id="exclude-btn" hidden>Exclude flyer</button>
-                <button type="button" id="include-btn" hidden>Include all shots</button>
-                <button type="button" id="undo-btn">Undo</button>
+        <section class="tiles" aria-label="How it works">
+            <figure class="large">
+                <img src="images/scan.webp" alt="Person photographing a paper target with a phone" loading="lazy">
+                <figcaption>Scan</figcaption>
+            </figure>
+            <figure>
+                <img src="images/print.webp" alt="The printable sighting target" loading="lazy">
+                <figcaption>Print</figcaption>
+            </figure>
+            <figure>
+                <img src="images/shoot.webp" alt="Paper target with a group of bullet holes" loading="lazy">
+                <figcaption>Shoot</figcaption>
+            </figure>
+            <figure>
+                <img src="images/adjust.webp" alt="Close-up of scope turrets" loading="lazy">
+                <figcaption>Adjust</figcaption>
+            </figure>
+        </section>
+
+        <section class="install" aria-labelledby="install-title">
+            <div class="phone">
+                <img src="images/app.webp" alt="The app showing marked shots and the clicks to turn" loading="lazy">
             </div>
-        </div>
+            <div>
+                <h2 id="install-title">Take it to the range</h2>
+                <p>Add it to your Home Screen and it works with no signal. Your photos stay on your phone.</p>
+                <h3>iPhone, in Safari</h3>
+                <ol>
+                    <li><a href="app/">Open the app</a></li>
+                    <li>Tap Share</li>
+                    <li>Tap Add to Home Screen</li>
+                </ol>
+                <h3>Android, in Chrome</h3>
+                <ol>
+                    <li><a href="app/">Open the app</a></li>
+                    <li>Tap the three-dot menu</li>
+                    <li>Tap Install app or Add to Home screen</li>
+                </ol>
+            </div>
+        </section>
+    </main>
 
-        <button id="calculate-btn">Calculate Adjustment</button>
-        <button type="button" id="clear-btn">Clear</button>
+    <footer>
+        <span>Zero My Scope</span>
+        <a href="app/target.html">Print a target</a>
+        <a href="https://www.vecteezy.com/free-photos/hunting">Hunting Stock photos by Vecteezy</a>
+    </footer>
 
-        <div id="result">
-            <h2>ADJUSTMENT NEEDED</h2>
-            <p id="result-text">--</p>
-        </div>
+    <div class="bar" id="bar"><a class="button" href="app/">Open the app</a></div>
 
-        <details id="install-help">
-            <summary>How to install</summary>
-            <p><strong>iPhone (Safari):</strong> tap Share, then "Add to Home Screen".</p>
-            <p><strong>Android (Chrome):</strong> tap the three-dot menu, then "Install app" or "Add to Home screen".</p>
-            <p>Open it once from the new icon while online. After that it works offline.</p>
-        </details>
-
-        <p id="version">Version 2.2</p>
-    </div>
-
-    <script src="app.js"></script>
-    <script src="photo.js"></script>
+    <script src="app/calc.js"></script>
+    <script src="landing.js"></script>
 </body>
 </html>

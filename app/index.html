@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Zero My Scope</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+    <link rel="apple-touch-icon" href="icon-192.png">
+    <meta name="apple-mobile-web-app-title" content="Zero My Scope">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="theme-color" content="#1c1c1e"/>
+</head>
+<body>
+    <div class="container">
+        <h1>Zero My Scope</h1>
+
+        <div class="input-group">
+            <label for="target-distance">Target Distance</label>
+            <input type="number" id="target-distance" value="100" inputmode="decimal">
+            <select id="distance-units">
+                <option value="yards">Yards</option>
+                <option value="meters">Meters</option>
+                <option value="feet">Feet</option>
+            </select>
+        </div>
+
+        <div class="input-group">
+            <label for="click-value">Scope Click Value</label>
+            <select id="click-value">
+                <option value="0.25_moa">1/4 MOA</option>
+                <option value="0.125_moa">1/8 MOA</option>
+                <option value="0.5_moa">1/2 MOA</option>
+                <option value="0.1_mil">0.1 MIL</option>
+            </select>
+        </div>
+
+        <div class="input-group">
+            <label>Point of Impact vs. Aim</label>
+            <div class="poi-inputs">
+                <input type="number" id="vertical-offset" placeholder="Vertical" inputmode="decimal">
+                <select id="vertical-direction">
+                    <option value="high">High</option>
+                    <option value="low">Low</option>
+                </select>
+            </div>
+            <div class="poi-inputs">
+                <input type="number" id="horizontal-offset" placeholder="Horizontal" inputmode="decimal">
+                <select id="horizontal-direction">
+                    <option value="left">Left</option>
+                    <option value="right">Right</option>
+                </select>
+            </div>
+            <select id="offset-units">
+                <option value="in">Inches</option>
+                <option value="cm">cm</option>
+            </select>
+        </div>
+
+        <div class="input-group photo-tools">
+            <label class="file-button">Measure from target photo
+                <input type="file" id="photo-input" accept="image/*" capture="environment">
+            </label>
+            <a href="target.html">Print the target</a>
+            <div id="photo-panel" hidden>
+                <p id="photo-status" aria-live="polite"></p>
+                <p id="photo-result"></p>
+                <canvas id="photo-canvas"></canvas>
+                <button type="button" id="exclude-btn" hidden>Exclude flyer</button>
+                <button type="button" id="include-btn" hidden>Include all shots</button>
+                <button type="button" id="undo-btn">Undo</button>
+            </div>
+        </div>
+
+        <button id="calculate-btn">Calculate Adjustment</button>
+        <button type="button" id="clear-btn">Clear</button>
+
+        <div id="result">
+            <h2>ADJUSTMENT NEEDED</h2>
+            <p id="result-text">--</p>
+        </div>
+
+        <details id="install-help">
+            <summary>How to install</summary>
+            <p><strong>iPhone (Safari):</strong> tap Share, then "Add to Home Screen".</p>
+            <p><strong>Android (Chrome):</strong> tap the three-dot menu, then "Install app" or "Add to Home screen".</p>
+            <p>Open it once from the new icon while online. After that it works offline.</p>
+        </details>
+
+        <p id="version">Version 3.0</p>
+    </div>
+
+    <script src="calc.js"></script>
+    <script src="app.js"></script>
+    <script src="photo.js"></script>
+</body>
+</html>

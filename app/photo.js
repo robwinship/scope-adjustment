@@ -255,7 +255,7 @@ function initPhotoScoring() {
         const skipped = shots.length - used.length;
         let message = `${count}: ${vertical} in ${high}, ${horizontal} in ${left}.`;
         if (skipped) message += ` ${skipped} flyer excluded.`;
-        if (flyer) message += ` Possible flyer (orange) is over ${FLYER_DISTANCE} in from the rest, and is still counted.`;
+        if (flyer) message += ` Possible flyer (blue) is over ${FLYER_DISTANCE} in from the rest, and is still counted.`;
         status.textContent = message;
     }
 
@@ -270,8 +270,8 @@ function initPhotoScoring() {
             context.arc(point.x, point.y, 7 * pixel, 0, 2 * Math.PI);
             context.stroke();
         };
-        corners.forEach(point => ring(point, '#0a84ff'));
-        shots.forEach(point => ring(point, point.excluded ? '#8e8e93' : point === flyer ? '#ff9f0a' : '#ff453a'));
+        corners.forEach(point => ring(point, '#ff6a13'));
+        shots.forEach(point => ring(point, point.excluded ? '#8e8e93' : point === flyer ? '#0a84ff' : '#ff453a'));
         if (aim) drawMagnifier(pixel);
     }
 

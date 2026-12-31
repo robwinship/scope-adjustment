@@ -1,14 +1,14 @@
-# Rifle Scope Sighting Calculator
+# Zero My Scope
 
 A simple, offline-first Progressive Web App (PWA) for calculating rifle scope adjustments.
 
 This web application is designed to help shooters quickly and accurately calculate the necessary adjustments for their rifle scopes. It works entirely in the browser, can be added to your phone's home screen like a native app, and functions completely offline, making it perfect for use at the range.
 
-**Live app:** https://robwinship.github.io/scope-adjustment/
+**Live app:** https://zeromyscope.ca/app/
 
 ## Features
 
-- **Photo measuring:** Print the [target](target.html), photograph it, tap the corner marks (clockwise from top-left) and shots, and get the adjustment. A flyer can be excluded. The photo stays on your phone.
+- **Photo measuring:** Print the [target](https://zeromyscope.ca/app/target.html), photograph it, tap the corner marks (clockwise from top-left) and shots, and get the adjustment. A flyer can be excluded. The photo stays on your phone.
 - **MOA & MIL Calculations:** Supports common scope adjustment units (1/8, 1/4, 1/2 MOA and 0.1 MIL).
 - **Unit Conversion:** Accepts inputs in both Imperial (yards, feet, inches) and Metric (meters, cm).
 - **Offline First:** Thanks to a service worker, the app works without an internet connection after the first visit.
@@ -30,9 +30,19 @@ The app icon will now be on your home screen for direct, offline access.
 
 ## Project Files
 
+Landing page (root):
+
+*   `index.html`, `landing.css`, `landing.js`: The landing page.
+*   `images/`: Compressed photos for the landing page.
+*   `service-worker.js`: Removes the app's old offline copy from the root address.
+*   `target.html`: Sends old links to the target's new address.
+
+App (`app/`):
+
+*   `calc.js`: The click math, shared with the landing page.
 *   `index.html`: The main structure and user interface of the app.
 *   `style.css`: Contains all the styling for a clean, dark-themed mobile experience.
-*   `app.js`: The core application logic, including all ballistic calculations.
+*   `app.js`: The core application logic, reading the inputs and showing the result.
 *   `photo.js`: Measures shots from a photo of the target.
 *   `target.html`: The printable target.
 *   `target.pdf` / `target-large.pdf`: PDF copies (1 in and 2 in bullseye) for printing from the installed app. Regenerate both when `target.html` changes.

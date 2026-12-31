@@ -42,8 +42,6 @@ function calculateAdjustment() {
     const INCHES_PER_CM = 0.393701;
     const YARDS_PER_METER = 1.09361;
     const FEET_PER_YARD = 3;
-    const MOA_INCHES_AT_100_YARDS = 1.047;
-    const MIL_INCHES_AT_100_YARDS = 3.6;
 
     // Get distances and normalize to yards
     let targetDistance = parseFloat(document.getElementById('target-distance').value) || 0;
@@ -69,23 +67,13 @@ function calculateAdjustment() {
 
     // --- 2. PERFORM CALCULATIONS ---
 
-    let verticalClicks = 0;
-    let horizontalClicks = 0;
-
     if (targetDistance <= 0) {
         showResult("Enter a valid target distance.");
         return;
     }
 
-    if (clickUnitType === 'moa') {
-        const moaSizeAtTarget = (targetDistance / 100) * MOA_INCHES_AT_100_YARDS;
-        verticalClicks = verticalOffset / moaSizeAtTarget / clickUnitValue;
-        horizontalClicks = horizontalOffset / moaSizeAtTarget / clickUnitValue;
-    } else if (clickUnitType === 'mil') {
-        const milSizeAtTarget = (targetDistance / 100) * MIL_INCHES_AT_100_YARDS;
-        verticalClicks = verticalOffset / milSizeAtTarget / clickUnitValue;
-        horizontalClicks = horizontalOffset / milSizeAtTarget / clickUnitValue;
-    }
+    const verticalClicks = clicksForOffset(verticalOffset, targetDistance, clickUnitValue, clickUnitType);
+    const horizontalClicks = clicksForOffset(horizontalOffset, targetDistance, clickUnitValue, clickUnitType);
 
     // --- 3. FORMAT AND DISPLAY THE OUTPUT ---
 
