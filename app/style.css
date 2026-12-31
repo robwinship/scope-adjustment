@@ -221,6 +221,33 @@ button:active {
     cursor: pointer;
 }
 
+#visit-website {
+    display: block;
+    width: fit-content;
+    min-height: 44px;
+    margin: 12px auto 0;
+    padding: 0 28px;
+    border: 1px solid #ff6a13;
+    border-radius: 8px;
+    color: #ff6a13;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 44px;
+    text-decoration: none;
+    -webkit-user-select: none;
+    user-select: none;
+}
+
+#visit-website:active {
+    background-color: #2c2c2e;
+}
+
+#visit-status {
+    margin: 8px 0 0;
+    text-align: center;
+    font-size: 14px;
+}
+
 #version {
     margin: 16px 0 0;
     text-align: center;

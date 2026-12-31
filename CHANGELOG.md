@@ -8,6 +8,10 @@
 | New feature | 0.1 | 1.1 |
 | Major improvement | 1.0 | 2.0 |
 
+## 3.3 - 2026-12-31
+
+- Added a "Visit website" button at the bottom of the app.
+
 ## 3.2 - 2026-12-31
 
 - Added an About section at the bottom of the landing page, with the dedication to my Dad.
