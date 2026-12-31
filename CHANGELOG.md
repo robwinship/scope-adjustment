@@ -8,6 +8,10 @@
 | New feature | 0.1 | 1.1 |
 | Major improvement | 1.0 | 2.0 |
 
+## 3.03 - 2026-12-31
+
+- The browser tab for the landing page now says only "Zero My Scope".
+
 ## 3.02 - 2026-12-31
 
 - After taking a photo, the directions no longer hide behind the iPhone status bar. They stay on screen while you mark the target.
