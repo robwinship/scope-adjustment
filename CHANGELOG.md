@@ -1,0 +1,24 @@
+# Change Log
+
+## Version numbering
+
+| Type of change | Increment | Example from 1.0 |
+|---|---|---|
+| Code adjustment or fix | 0.01 | 1.01 |
+| New feature | 0.1 | 1.1 |
+| Major improvement | 1.0 | 2.0 |
+
+## 1.1 - 2026-12-31
+
+- The version number now shows at the bottom of the app.
+
+## 1.0 - 2026-12-31
+
+Starting version.
+
+- Scope click calculator for 1/8, 1/4 and 1/2 MOA and 0.1 MIL.
+- Target distance in yards, feet or meters.
+- Offsets in inches or cm.
+- Clear button that resets the point of impact and keeps other settings.
+- Installable app that works offline and updates itself when opened online.
+- Negative offsets flip the direction. Offsets under half a click show "No adjustment needed".
