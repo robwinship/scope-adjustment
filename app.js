@@ -19,6 +19,11 @@ function clearPointOfImpact() {
     document.getElementById('result-text').textContent = '--';
 }
 
+// Hide the install steps when already running from the Home Screen
+if (window.matchMedia('(display-mode: standalone)').matches || navigator.standalone) {
+    document.getElementById('install-help').hidden = true;
+}
+
 function calculateAdjustment() {
     // --- 1. GET AND CONVERT ALL INPUTS ---
 

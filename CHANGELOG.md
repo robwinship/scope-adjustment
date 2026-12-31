@@ -8,6 +8,10 @@
 | New feature | 0.1 | 1.1 |
 | Major improvement | 1.0 | 2.0 |
 
+## 1.2 - 2026-12-31
+
+- Added a "How to install" link with iPhone and Android steps. It is hidden in the installed app.
+
 ## 1.1 - 2026-12-31
 
 - The version number now shows at the bottom of the app.
