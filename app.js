@@ -8,6 +8,16 @@ if ('serviceWorker' in navigator) {
 }
 
 document.getElementById('calculate-btn').addEventListener('click', calculateAdjustment);
+document.getElementById('clear-btn').addEventListener('click', clearPointOfImpact);
+
+// Reset only the point of impact for the next shot. Distance, click value and units stay.
+function clearPointOfImpact() {
+    document.getElementById('vertical-offset').value = '';
+    document.getElementById('horizontal-offset').value = '';
+    document.getElementById('vertical-direction').value = 'high';
+    document.getElementById('horizontal-direction').value = 'left';
+    document.getElementById('result-text').textContent = '--';
+}
 
 function calculateAdjustment() {
     // --- 1. GET AND CONVERT ALL INPUTS ---
