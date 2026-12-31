@@ -311,6 +311,53 @@ h1 {
     color: var(--orange);
 }
 
+/* About */
+.about {
+    display: grid;
+    gap: 32px;
+    padding: 56px var(--edge);
+    background: var(--paper);
+    color: var(--steel);
+}
+
+.about > * {
+    width: 100%;
+    max-width: 480px;
+    margin: 0 auto;
+}
+
+.about img {
+    height: auto;
+    border-radius: 6px;
+}
+
+.about p + p {
+    margin-top: 12px;
+}
+
+.me {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-top: 28px;
+}
+
+.about .me img {
+    flex: none;
+    width: 96px;
+    height: 96px;
+    border-radius: 50%;
+}
+
+.me b {
+    display: block;
+}
+
+.free {
+    margin-top: 20px;
+    font-weight: 600;
+}
+
 /* Footer: extra space keeps it clear of the fixed bar */
 footer {
     display: flex;
@@ -424,6 +471,16 @@ footer a {
 
     footer {
         padding: 8px 6vw;
+    }
+}
+
+/* The dedication needs a wide screen to sit between the photos */
+@media (min-width: 1100px) {
+    .about {
+        grid-template-columns: 1.1fr 1fr 0.9fr;
+        align-items: center;
+        gap: 48px;
+        padding: 88px max(6vw, (100vw - 1200px) / 2);
     }
 }
 
