@@ -35,7 +35,7 @@ The app icon will now be on your home screen for direct, offline access.
 *   `app.js`: The core application logic, including all ballistic calculations.
 *   `photo.js`: Measures shots from a photo of the target.
 *   `target.html`: The printable target.
-*   `target.pdf`: PDF copy of the target for printing from the installed app. Regenerate it when `target.html` changes.
+*   `target.pdf` / `target-large.pdf`: PDF copies (1 in and 2 in bullseye) for printing from the installed app. Regenerate both when `target.html` changes.
 *   `service-worker.js`: Enables the offline functionality by caching the app's files.
 *   `manifest.json`: Provides the metadata needed for the PWA to be "installable".
 *   `icon-192.png` / `icon-512.png`: The app icons for the home screen.

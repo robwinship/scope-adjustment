@@ -8,6 +8,11 @@
 | New feature | 0.1 | 1.1 |
 | Major improvement | 1.0 | 2.0 |
 
+## 2.2 - 2026-12-31
+
+- Target now has rings up to 6 inches, a centre dot, bold centre lines and quarter-inch grid lines.
+- Added a large (2 inch) bullseye option.
+
 ## 2.1 - 2026-12-31
 
 - With four or more shots, one more than 4 inches from the rest is flagged as a flyer and can be excluded.
