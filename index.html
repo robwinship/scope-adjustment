@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
     <title>Rifle Scope Sighting</title>
     <link rel="stylesheet" href="style.css">
     <link rel="manifest" href="manifest.json">
@@ -57,6 +57,19 @@
             </select>
         </div>
 
+        <div class="input-group photo-tools">
+            <label class="file-button">Measure from target photo
+                <input type="file" id="photo-input" accept="image/*" capture="environment">
+            </label>
+            <a href="target.html">Print the target</a>
+            <div id="photo-panel" hidden>
+                <p id="photo-status" aria-live="polite"></p>
+                <p id="photo-result"></p>
+                <canvas id="photo-canvas"></canvas>
+                <button type="button" id="undo-btn">Undo</button>
+            </div>
+        </div>
+
         <button id="calculate-btn">Calculate Adjustment</button>
         <button type="button" id="clear-btn">Clear</button>
 
@@ -72,9 +85,10 @@
             <p>Open it once from the new icon while online. After that it works offline.</p>
         </details>
 
-        <p id="version">Version 1.2</p>
+        <p id="version">Version 2.0</p>
     </div>
 
     <script src="app.js"></script>
+    <script src="photo.js"></script>
 </body>
 </html>

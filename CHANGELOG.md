@@ -8,6 +8,14 @@
 | New feature | 0.1 | 1.1 |
 | Major improvement | 1.0 | 2.0 |
 
+## 2.0 - 2026-12-31
+
+- Measure the point of impact from a photo: tap the four corner marks, then each shot. Several shots are averaged.
+- Added a printable US Letter target with a 1 inch check line and instructions.
+- Corners are tapped clockwise from top-left, so a rotated photo reads correctly.
+- A shown result now updates when an input changes.
+- Added iPhone safe-area padding and larger touch targets, and blocked pull-to-refresh.
+
 ## 1.2 - 2026-12-31
 
 - Added a "How to install" link with iPhone and Android steps. It is hidden in the installed app.

@@ -1,12 +1,14 @@
 // Bump the version when the list of cached files changes.
 const CACHE_PREFIX = 'scope-sighting-';
-const CACHE_NAME = CACHE_PREFIX + 'v2';
+const CACHE_NAME = CACHE_PREFIX + 'v3';
 // Relative paths, so the app works from a subfolder (GitHub Pages).
 const urlsToCache = [
     './',
     './index.html',
     './style.css',
     './app.js',
+    './photo.js',
+    './target.html',
     './manifest.json',
     './icon-192.png',
     './icon-512.png'

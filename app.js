@@ -10,13 +10,24 @@ if ('serviceWorker' in navigator) {
 document.getElementById('calculate-btn').addEventListener('click', calculateAdjustment);
 document.getElementById('clear-btn').addEventListener('click', clearPointOfImpact);
 
+// Once a result is showing, keep it in step with the inputs so it is never stale
+document.querySelector('.container').addEventListener('input', () => {
+    if (!['', '--'].includes(document.getElementById('result-text').textContent)) calculateAdjustment();
+});
+
+// The result also appears beside the photo, which can push the main one off screen
+function showResult(text) {
+    document.getElementById('result-text').textContent = text;
+    document.getElementById('photo-result').textContent = text === '--' ? '' : text;
+}
+
 // Reset only the point of impact for the next shot. Distance, click value and units stay.
 function clearPointOfImpact() {
     document.getElementById('vertical-offset').value = '';
     document.getElementById('horizontal-offset').value = '';
     document.getElementById('vertical-direction').value = 'high';
     document.getElementById('horizontal-direction').value = 'left';
-    document.getElementById('result-text').textContent = '--';
+    showResult('--');
 }
 
 // Hide the install steps when already running from the Home Screen
@@ -62,7 +73,7 @@ function calculateAdjustment() {
     let horizontalClicks = 0;
 
     if (targetDistance <= 0) {
-        document.getElementById('result-text').textContent = "Enter a valid target distance.";
+        showResult("Enter a valid target distance.");
         return;
     }
 
@@ -101,5 +112,5 @@ function calculateAdjustment() {
         resultText = hasOffset ? "No adjustment needed." : "Enter offset values to calculate.";
     }
 
-    document.getElementById('result-text').textContent = resultText;
+    showResult(resultText);
 }
