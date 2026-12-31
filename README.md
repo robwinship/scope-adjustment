@@ -34,6 +34,8 @@ Landing page (root):
 
 *   `index.html`, `landing.css`, `landing.js`: The landing page.
 *   `landing-redirect.js`: Sends a copy installed from the old address to the app.
+*   `contact.html`, `contact.js`: The "Questions or Give Thanks" form.
+*   `worker/`: The Cloudflare Worker that checks the form and emails it. It is deployed with `npx wrangler deploy` from that folder, not by GitHub Pages. Its secrets `TURNSTILE_SECRET` and `TO_ADDRESS` are set with `npx wrangler secret put`.
 *   `images/`: Compressed photos for the landing page.
 *   `service-worker.js`: Removes the app's old offline copy from the root address.
 *   `target.html`: Sends old links to the target's new address.

@@ -5,5 +5,10 @@
 /*.JPEG
 /vecteezy_*
 # Private working files: the site is published from this folder
+# Worker tools and local secrets
+/worker/.wrangler/
+.dev.vars*
+.env*
+node_modules/
 /*.csv
 /vibecoded-website-security-audit.md

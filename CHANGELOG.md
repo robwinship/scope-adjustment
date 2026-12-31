@@ -8,6 +8,10 @@
 | New feature | 0.1 | 1.1 |
 | Major improvement | 1.0 | 2.0 |
 
+## 3.4 - 2026-12-31
+
+- Added a "Questions or Give Thanks" form, with a spam check. Buttons for it are on the landing page and in the app.
+
 ## 3.3 - 2026-12-31
 
 - Added a "Visit website" button at the bottom of the app.

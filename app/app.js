@@ -35,10 +35,10 @@ if (window.matchMedia('(display-mode: standalone)').matches || navigator.standal
 }
 
 // The website is not saved for offline use, so say so instead of opening an error page
-document.getElementById('visit-website').addEventListener('click', event => {
+document.querySelectorAll('.website-link').forEach(link => link.addEventListener('click', event => {
     if (!navigator.onLine) event.preventDefault();
     document.getElementById('visit-status').textContent = navigator.onLine ? '' : 'You are offline. Connect to visit the website.';
-});
+}));
 
 function calculateAdjustment() {
     // --- 1. GET AND CONVERT ALL INPUTS ---

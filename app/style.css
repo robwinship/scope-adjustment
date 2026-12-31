@@ -221,7 +221,7 @@ button:active {
     cursor: pointer;
 }
 
-#visit-website {
+.website-link {
     display: block;
     width: fit-content;
     min-height: 44px;
@@ -238,7 +238,7 @@ button:active {
     user-select: none;
 }
 
-#visit-website:active {
+.website-link:active {
     background-color: #2c2c2e;
 }
 
