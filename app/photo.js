@@ -3,6 +3,8 @@
 // Side of the square formed by the centres of the four corner marks, in inches
 const MARK_SPACING = 6;
 const MAX_PHOTO_SIDE = 2000;
+// Shortest side allowed between corner marks, as a share of the photo's longest side
+const MIN_MARK_SIDE = 0.05;
 // With this many shots or more, one this far (inches) from the rest is flagged
 const FLYER_MIN_SHOTS = 4;
 const FLYER_DISTANCE = 4;
@@ -16,6 +18,15 @@ function isClockwise(points) {
         const b = points[(i + 1) % 4];
         const c = points[(i + 2) % 4];
         return (b.x - a.x) * (c.y - b.y) - (b.y - a.y) * (c.x - b.x) > 0;
+    });
+}
+
+// True if every side of the marked shape is long enough to measure from.
+// Stray taps close together would otherwise give a wildly wrong result.
+function isLargeEnough(points, photoSide) {
+    return points.every((a, i) => {
+        const b = points[(i + 1) % 4];
+        return Math.hypot(b.x - a.x, b.y - a.y) >= photoSide * MIN_MARK_SIDE;
     });
 }
 
@@ -165,6 +176,11 @@ function initPhotoScoring() {
                 status.textContent = 'Corners were out of order. Start again at the top-left mark and go clockwise.';
                 return;
             }
+            if (!isLargeEnough(corners, Math.max(canvas.width, canvas.height))) {
+                corners = [];
+                status.textContent = 'Corner marks were too close together. Start again at the top-left mark.';
+                return;
+            }
             mapper = makeMapper(corners);
         }
         describe();
@@ -296,4 +312,4 @@ function initPhotoScoring() {
 }
 
 if (typeof document !== 'undefined') initPhotoScoring();
-if (typeof module !== 'undefined') module.exports = { isClockwise, makeMapper, findFlyer };
+if (typeof module !== 'undefined') module.exports = { isClockwise, isLargeEnough, makeMapper, findFlyer };

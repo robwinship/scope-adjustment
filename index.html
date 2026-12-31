@@ -2,6 +2,8 @@
 <html lang="en-CA">
 <head>
     <meta charset="UTF-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Zero My Scope</title>
     <meta name="description" content="Photograph your target, tap the shot holes and see how many clicks to turn your scope. Free, and works offline at the range.">
@@ -13,10 +15,7 @@
     <meta property="og:url" content="https://zeromyscope.ca/">
     <link rel="icon" href="app/icon-192.png">
     <link rel="stylesheet" href="landing.css">
-    <script>
-        // A copy installed from this address before the app moved should still open the app
-        if (navigator.standalone || matchMedia('(display-mode: standalone)').matches) location.replace('app/');
-    </script>
+    <script src="landing-redirect.js"></script>
 </head>
 <body>
     <header class="hero">

@@ -33,6 +33,7 @@ The app icon will now be on your home screen for direct, offline access.
 Landing page (root):
 
 *   `index.html`, `landing.css`, `landing.js`: The landing page.
+*   `landing-redirect.js`: Sends a copy installed from the old address to the app.
 *   `images/`: Compressed photos for the landing page.
 *   `service-worker.js`: Removes the app's old offline copy from the root address.
 *   `target.html`: Sends old links to the target's new address.
@@ -45,6 +46,7 @@ App (`app/`):
 *   `app.js`: The core application logic, reading the inputs and showing the result.
 *   `photo.js`: Measures shots from a photo of the target.
 *   `target.html`: The printable target.
+*   `target.js`: The bullseye size switch and Print button for `target.html`.
 *   `target.pdf` / `target-large.pdf`: PDF copies (1 in and 2 in bullseye) for printing from the installed app. Regenerate both when `target.html` changes.
 *   `service-worker.js`: Enables the offline functionality by caching the app's files.
 *   `manifest.json`: Provides the metadata needed for the PWA to be "installable".

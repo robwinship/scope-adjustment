@@ -2,8 +2,7 @@
 if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => {
         navigator.serviceWorker.register('service-worker.js')
-            .then(reg => console.log('Service worker registered successfully', reg))
-            .catch(err => console.log('Service worker registration failed', err));
+            .catch(err => console.error('Service worker registration failed', err));
     });
 }
 
@@ -67,7 +66,8 @@ function calculateAdjustment() {
 
     // --- 2. PERFORM CALCULATIONS ---
 
-    if (targetDistance <= 0) {
+    // Under 1 yard the click count becomes meaningless
+    if (targetDistance < 1) {
         showResult("Enter a valid target distance.");
         return;
     }

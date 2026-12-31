@@ -4,3 +4,6 @@
 /*.jpeg
 /*.JPEG
 /vecteezy_*
+# Private working files: the site is published from this folder
+/*.csv
+/vibecoded-website-security-audit.md

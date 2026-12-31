@@ -8,6 +8,12 @@
 | New feature | 0.1 | 1.1 |
 | Major improvement | 1.0 | 2.0 |
 
+## 3.11 - 2026-12-31
+
+- Corner marks tapped too close together are now rejected, instead of giving a wrong adjustment.
+- The target distance must be at least 1 yard.
+- Pages now only run scripts that come from this site.
+
 ## 3.1 - 2026-12-31
 
 - The printed target now has the web address and a QR code, so anyone who finds the target can get the app.

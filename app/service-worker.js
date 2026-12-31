@@ -1,7 +1,7 @@
 // Bump the version when the list of cached files changes.
 // The root service-worker.js deletes the old 'scope-sighting-' caches, so do not reuse that prefix.
 const CACHE_PREFIX = 'zeromyscope-app-';
-const CACHE_NAME = CACHE_PREFIX + 'v1';
+const CACHE_NAME = CACHE_PREFIX + 'v2';
 // Relative paths, so the app works from a subfolder (GitHub Pages).
 const urlsToCache = [
     './',
@@ -11,6 +11,7 @@ const urlsToCache = [
     './app.js',
     './photo.js',
     './target.html',
+    './target.js',
     './target.pdf',
     './target-large.pdf',
     './manifest.json',
