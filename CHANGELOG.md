@@ -8,6 +8,11 @@
 | New feature | 0.1 | 1.1 |
 | Major improvement | 1.0 | 2.0 |
 
+## 3.01 - 2026-12-31
+
+- The picture steps on the landing page now run in order: Print, Shoot, Scan, Adjust.
+- The Print step now says to print the target at home before going to the range, and links to it.
+
 ## 3.0 - 2026-12-31
 
 - New landing page at zeromyscope.ca with a target you can tap to see the clicks.
