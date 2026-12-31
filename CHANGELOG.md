@@ -8,6 +8,10 @@
 | New feature | 0.1 | 1.1 |
 | Major improvement | 1.0 | 2.0 |
 
+## 3.02 - 2026-12-31
+
+- After taking a photo, the directions no longer hide behind the iPhone status bar. They stay on screen while you mark the target.
+
 ## 3.01 - 2026-12-31
 
 - The picture steps on the landing page now run in order: Print, Shoot, Scan, Adjust.
