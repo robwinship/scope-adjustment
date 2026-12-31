@@ -140,6 +140,11 @@ h1 {
     margin-top: 24px;
 }
 
+/* Only shown on computers, for moving to a phone */
+.scan {
+    display: none;
+}
+
 /* Live target */
 .demo {
     display: grid;
@@ -271,6 +276,11 @@ h1 {
     padding: 72px var(--edge);
 }
 
+/* The QR codes link here */
+#install {
+    scroll-margin-top: calc(24px + env(safe-area-inset-top));
+}
+
 .phone {
     width: min(70vw, 280px);
     margin: 0 auto;
@@ -345,6 +355,22 @@ footer a {
         padding: 0 0 9vh 6vw;
     }
 
+    .hero .scan img {
+        position: static;
+        width: 132px;
+        height: 132px;
+        border-radius: 6px;
+    }
+
+    .scan p {
+        max-width: 300px;
+    }
+
+    .scan b {
+        display: block;
+        font-size: 20px;
+    }
+
     .demo {
         grid-template: "target heading" auto "target dials" auto / minmax(0, 560px) minmax(0, 440px);
         justify-content: center;
@@ -398,6 +424,15 @@ footer a {
 
     footer {
         padding: 8px 6vw;
+    }
+}
+
+@media (min-width: 800px) and (hover: hover) and (pointer: fine) {
+    .scan {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        margin-top: 28px;
     }
 }
 

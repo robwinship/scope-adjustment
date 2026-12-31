@@ -8,6 +8,11 @@
 | New feature | 0.1 | 1.1 |
 | Major improvement | 1.0 | 2.0 |
 
+## 3.1 - 2026-12-31
+
+- The printed target now has the web address and a QR code, so anyone who finds the target can get the app.
+- On a computer, the landing page shows a "Scan here" code that opens the site on your phone at the install steps.
+
 ## 3.03 - 2026-12-31
 
 - The browser tab for the landing page now says only "Zero My Scope".
