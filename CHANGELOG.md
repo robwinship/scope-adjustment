@@ -8,6 +8,11 @@
 | New feature | 0.1 | 1.1 |
 | Major improvement | 1.0 | 2.0 |
 
+## 3.62 - 2026-12-31
+
+- Adding any website page to the Home Screen now uses the app's icon and name, and is set up to open the app.
+- The install steps on the landing page now say to open the app first.
+
 ## 3.61 - 2026-12-31
 
 - Removed the app name above the heading on the landing page.
