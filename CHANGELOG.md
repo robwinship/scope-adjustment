@@ -8,6 +8,10 @@
 | New feature | 0.1 | 1.1 |
 | Major improvement | 1.0 | 2.0 |
 
+## 3.61 - 2026-12-31
+
+- Removed the app name above the heading on the landing page.
+
 ## 3.6 - 2026-12-31
 
 - New page with step-by-step instructions for sighting in a rifle scope, linked from the landing page and the other guide pages.
