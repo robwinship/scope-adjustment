@@ -34,7 +34,7 @@ Landing page (root):
 
 *   `index.html`, `landing.css`, `landing.js`: The landing page.
 *   `landing-redirect.js`: Sends a copy installed from the old address to the app.
-*   `printable-sight-in-target.html`, `scope-click-chart.html`: Guide pages for people who arrive from a search. The chart numbers come from `app/calc.js`.
+*   `how-to-sight-in-a-rifle-scope.html`, `printable-sight-in-target.html`, `scope-click-chart.html`: Guide pages for people who arrive from a search. The chart numbers come from `app/calc.js`.
 *   `sitemap.xml`: Lists the pages for search engines. Add new pages here.
 *   `contact.html`, `contact.js`: The "Questions or Give Thanks" form.
 *   `worker/`: The Cloudflare Worker that checks the form and emails it. It is deployed with `npx wrangler deploy` from that folder, not by GitHub Pages. Its secrets `TURNSTILE_SECRET` and `TO_ADDRESS` are set with `npx wrangler secret put`.
