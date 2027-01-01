@@ -8,6 +8,13 @@
 | New feature | 0.1 | 1.1 |
 | Major improvement | 1.0 | 2.0 |
 
+## 3.5 - 2026-12-31
+
+- New page with the free printable 100-yard sight-in target, including PDF downloads.
+- New scope click chart page for 25 to 300 yards, in MOA and MIL.
+- The landing page heading now says what the site does. "Punch the hole. Turn the dial." is the tagline.
+- Page titles and descriptions now use the words people search for, and a sitemap lists the pages for search engines.
+
 ## 3.4 - 2026-12-31
 
 - Added a "Questions or Give Thanks" form, with a spam check. Buttons for it are on the landing page and in the app.

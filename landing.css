@@ -131,9 +131,15 @@ figure {
 
 h1 {
     margin: 12px 0 16px;
-    font-size: clamp(36px, 13.2vw, 84px);
-    white-space: nowrap; /* Always two lines, split at the <br> */
+    font-size: clamp(36px, 12vw, 84px);
+    white-space: nowrap; /* Lines split only at the <br> */
     line-height: 0.95;
+}
+
+.tagline {
+    margin-bottom: 8px;
+    font-size: 20px;
+    font-weight: 700;
 }
 
 .hero .button {
@@ -196,6 +202,11 @@ h1 {
 
 .dials .turn {
     transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.3, 1);
+}
+
+.note a {
+    display: inline-block;
+    padding: 10px 0; /* Touch target */
 }
 
 .note {
@@ -457,6 +468,87 @@ h1 {
     min-height: 44px;
     margin-right: 24px;
     line-height: 44px;
+}
+
+/* Guide pages: printable target and click chart */
+.guide {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: calc(28px + env(safe-area-inset-top)) var(--edge) calc(28px + env(safe-area-inset-bottom));
+}
+
+.guide h1 {
+    font-size: clamp(34px, 10vw, 52px);
+    white-space: normal;
+}
+
+.guide h2 {
+    margin-top: 40px;
+    font-size: clamp(26px, 7vw, 34px);
+}
+
+.guide p + p,
+.guide ol + p,
+.guide ul + p {
+    margin-top: 12px;
+}
+
+.guide img {
+    width: min(100%, 360px);
+    height: auto;
+    margin: 24px auto;
+    border-radius: 6px;
+}
+
+.guide .button {
+    width: 100%;
+    margin-top: 20px;
+}
+
+.guide ol,
+.guide ul {
+    margin: 0;
+    padding-left: 1.3em;
+}
+
+.guide li + li {
+    margin-top: 8px;
+}
+
+.guide .links a,
+.guide nav a {
+    display: inline-block;
+    min-height: 44px;
+    margin-right: 24px;
+    line-height: 44px;
+}
+
+.guide .links a {
+    color: var(--orange);
+}
+
+.guide nav {
+    margin-top: 32px;
+    border-top: 1px solid #2c3135;
+}
+
+.guide table {
+    width: 100%;
+    margin: 16px 0;
+    border-collapse: collapse;
+    font-size: 16px;
+    font-variant-numeric: tabular-nums;
+}
+
+.guide th,
+.guide td {
+    padding: 10px 4px;
+    border-bottom: 1px solid #3c4246;
+    text-align: right;
+}
+
+.guide th:first-child {
+    text-align: left;
 }
 
 /* Footer: extra space keeps it clear of the fixed bar */
