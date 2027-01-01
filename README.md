@@ -51,7 +51,7 @@ App (`app/`):
 *   `photo.js`: Measures shots from a photo of the target.
 *   `target.html`: The printable target.
 *   `target.js`: The bullseye size switch and Print button for `target.html`.
-*   `target.pdf` / `target-large.pdf`: PDF copies (1 in and 2 in bullseye) for printing from the installed app. Regenerate both when `target.html` changes.
+*   `target.pdf` / `target-large.pdf`: PDF copies (1 in and 2 in bullseye) for printing from phones, where printing the page itself can change the size. Regenerate both when `target.html` changes.
 *   `service-worker.js`: Enables the offline functionality by caching the app's files.
 *   `manifest.json`: Provides the metadata needed for the PWA to be "installable".
 *   `icon-192.png` / `icon-512.png`: The app icons for the home screen.

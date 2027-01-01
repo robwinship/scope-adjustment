@@ -23,7 +23,18 @@ if (navigator.standalone && navigator.canShare) {
             .catch(() => {});
     }
 }
-document.getElementById('print-btn').addEventListener('click', () => {
+// Phones can print this page at the wrong size (an iPhone made 1 inch come out as 1 1/8), but
+// print the PDF correctly. So phone browsers open the PDF instead. An iPad can call itself a Mac.
+const isPhone = /Android|iPhone|iPad|iPod/.test(navigator.userAgent)
+    || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+const opensPdf = isPhone && !navigator.standalone;
+const printButton = document.getElementById('print-btn');
+if (opensPdf) printButton.textContent = 'Open the PDF';
+printButton.addEventListener('click', () => {
+    if (opensPdf) {
+        location.href = isLarge() ? 'target-large.pdf' : 'target.pdf';
+        return;
+    }
     const pdf = pdfs[isLarge() ? 'large' : 'standard'];
     if (pdf && navigator.canShare({ files: [pdf] })) {
         navigator.share({ files: [pdf] }).catch(() => {});

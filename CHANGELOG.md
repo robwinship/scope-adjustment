@@ -8,6 +8,10 @@
 | New feature | 0.1 | 1.1 |
 | Major improvement | 1.0 | 2.0 |
 
+## 3.64 - 2027-01-01
+
+- On a phone, the print page now opens the PDF, and the instructions say to save the PDF and print that. Printing the page from an iPhone made 1 inch come out as 1 1/8 inches.
+
 ## 3.63 - 2027-01-01
 
 - Removed the ring size labels from the target. They could be mistaken for the distance from the centre.
