@@ -8,6 +8,10 @@
 | New feature | 0.1 | 1.1 |
 | Major improvement | 1.0 | 2.0 |
 
+## 3.63 - 2027-01-01
+
+- Removed the ring size labels from the target. They could be mistaken for the distance from the centre.
+
 ## 3.62 - 2026-12-31
 
 - Adding any website page to the Home Screen now uses the app's icon and name, and is set up to open the app.
